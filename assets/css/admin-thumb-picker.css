@@ -1,0 +1,125 @@
+.nightshade-thumb-picker > * {
+  display: block;
+}
+
+.nightshade-thumb-video {
+  display: block !important;
+  margin: 0 0 10px !important;
+  width: auto !important;
+  height: 320px !important;
+  max-width: 100% !important;
+  max-height: 320px !important;
+  background: #000;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.nightshade-thumb-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.nightshade-thumb-mode-btn.is-active {
+  font-weight: 600;
+}
+
+.nightshade-thumb-pane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.nightshade-thumb-pane[hidden] {
+  display: none;
+}
+
+.nightshade-thumb-count-label {
+  font-size: 12px;
+  color: #646970;
+}
+.nightshade-thumb-count {
+  width: 56px !important;
+  text-align: center;
+}
+
+.nightshade-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.nightshade-thumb-grid[hidden] {
+  display: none;
+}
+
+.nightshade-thumb-tile {
+  position: relative;
+  padding: 0;
+  border: 2px solid #dcdcde;
+  background: #000;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 120ms,
+    transform 120ms;
+}
+.nightshade-thumb-tile canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nightshade-thumb-tile-time {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.nightshade-thumb-tile:hover {
+  border-color: #2271b1;
+}
+.nightshade-thumb-tile:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+.nightshade-thumb-tile.is-selected {
+  border-color: #00a32a;
+}
+.nightshade-thumb-tile:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.nightshade-thumb-timecode-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding-top: 10px;
+  border-top: 1px dashed #dcdcde;
+}
+.nightshade-thumb-timecode {
+  width: 90px !important;
+  font-family: ui-monospace, monospace;
+}
+
+.nightshade-thumb-status {
+  min-height: 1.5em;
+}
+.nightshade-thumb-status:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nightshade-thumb-tile {
+    transition: none;
+  }
+}

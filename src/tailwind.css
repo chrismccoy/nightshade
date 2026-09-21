@@ -1,0 +1,371 @@
+/**
+ * Nightshade source stylesheet.
+ */
+
+@tailwind base;
+@tailwind components;
+
+@layer base {
+  :root {
+    --text-micro: 9px;
+    --text-label: 10px;
+    --text-eyebrow: 11px;
+    --text-meta: 12px;
+    --text-tag: 12.5px;
+    --text-ui: 13px;
+    --text-card: 14px;
+    --text-body: 15px;
+    --text-h3: 16px;
+    --text-navicon: 18px;
+    --text-navlabel: 11px;
+    --text-railicon: 14px;
+    --text-railarrow: 11px;
+    --text-lead: 17px;
+    --text-h2: 19px;
+    --text-section: 20px;
+    --text-play: 22px;
+    --text-title: 26px;
+    --text-title-index: 28px;
+    --text-title-index-lg: 36px;
+    --text-title-lg: 38px;
+    --text-title-hero: 40px;
+    --text-title-blog: 42px;
+    --text-error: 64px;
+    --text-error-lg: 110px;
+  }
+
+  :root {
+    --h-header: 64px;
+    --h-bar: 88px;
+    --w-rail: 300px;
+    --w-container: 1600px;
+    --w-measure: 68ch;
+    --w-intro: 70ch;
+    --w-headline: 26ch;
+    --w-navitem: 72px;
+    --w-page: 44px;
+    --w-thumb: 92px;
+    --w-banner: 1000px;
+    --w-searchbox: 520px;
+
+    --h-control: 36px;
+    --h-control-lg: 40px;
+    --h-control-sm: 32px;
+    --h-field: 44px;
+    --size-avatar: 20px;
+    --size-avatar-lg: 28px;
+    --size-tile: 32px;
+    --size-tile-lg: 40px;
+
+    --ratio-card: 16 / 9;
+    --ratio-tile: 2 / 3;
+    --ratio-strip: 16 / 10;
+    --ratio-sheet: 4 / 3;
+    --ratio-feature: 21 / 9;
+
+    --tracking-label: 0.1em;
+    --tracking-chip: 0.08em;
+    --tracking-tight: -0.01em;
+    --tracking-tighter: -0.02em;
+    --tracking-display: -0.03em;
+    --tracking-code: -0.04em;
+
+    --leading-flat: 0.85;
+    --leading-index: 0.95;
+    --leading-display: 1.02;
+    --leading-tight: 1.2;
+    --leading-card: 1.35;
+    --leading-snug: 1.5;
+    --leading-intro: 1.55;
+    --leading-lead: 1.6;
+    --leading-comment: 1.65;
+    --leading-body: 1.7;
+
+    --dur-ui: 200ms;
+    --dur-image: 700ms;
+
+    --z-overlay: 10;
+    --z-sticky: 20;
+    --z-header: 30;
+    --z-drawer: 40;
+    --z-bar: 50;
+    --z-lightbox: 60;
+  }
+
+  /* Blue — Dodger Blue on cool grey */
+  :root,
+  html[data-theme="blue"] {
+    --azure: 62 166 255;
+    --azure-bright: 142 205 255;
+    --azure-deep: 10 99 194;
+    --cobalt: 47 110 168;
+    --cobalt-ink: 14 39 64;
+    --void: 13 17 23;
+    --carbon: 21 27 36;
+    --graphite: 29 37 48;
+    --iron: 43 54 68;
+    --steel: 58 71 87;
+    --smoke: 139 155 176;
+    --fog: 174 189 207;
+    --bone: 212 221 232;
+    --paper: 230 236 243;
+    --terminal: 17 24 35;
+    --dim: 124 138 158;
+  }
+
+  /* Pink — hot pink on a plum-tinted grey */
+  html[data-theme="pink"] {
+    --azure: 255 95 162;
+    --azure-bright: 255 179 209;
+    --azure-deep: 194 24 91;
+    --cobalt: 168 58 108;
+    --cobalt-ink: 58 15 34;
+    --void: 20 16 22;
+    --carbon: 28 22 31;
+    --graphite: 38 30 42;
+    --iron: 58 46 63;
+    --steel: 77 62 84;
+    --smoke: 176 155 178;
+    --fog: 207 188 208;
+    --bone: 232 219 232;
+    --paper: 243 236 243;
+    --terminal: 26 20 29;
+    --dim: 146 124 150;
+  }
+
+  /* Lemon glow */
+  html[data-theme="lemon"] {
+    --azure: 250 255 105;
+    --azure-bright: 250 255 105;
+    --azure-deep: 79 81 0;
+    --cobalt: 79 81 0;
+    --cobalt-ink: 22 22 0;
+    --void: 21 21 21;
+    --carbon: 31 31 28;
+    --graphite: 40 40 40;
+    --iron: 58 58 58;
+    --steel: 65 65 65;
+    --smoke: 160 160 160;
+    --fog: 188 188 187;
+    --bone: 223 223 223;
+    --paper: 229 231 235;
+    --terminal: 25 25 23;
+    --dim: 138 138 138;
+  }
+
+  /* Purple — soft violet on a deep indigo grey */
+  html[data-theme="purple"] {
+    --azure: 167 139 250;
+    --azure-bright: 214 199 255;
+    --azure-deep: 109 40 217;
+    --cobalt: 107 79 168;
+    --cobalt-ink: 36 26 58;
+    --void: 18 15 25;
+    --carbon: 26 21 36;
+    --graphite: 35 28 48;
+    --iron: 52 43 70;
+    --steel: 70 58 92;
+    --smoke: 160 150 180;
+    --fog: 195 186 212;
+    --bone: 224 217 236;
+    --paper: 238 234 246;
+    --terminal: 23 19 33;
+    --dim: 136 124 160;
+  }
+
+  /* Green — mint on a deep forest grey */
+  html[data-theme="green"] {
+    --azure: 61 220 132;
+    --azure-bright: 169 245 203;
+    --azure-deep: 15 122 69;
+    --cobalt: 44 122 85;
+    --cobalt-ink: 8 37 26;
+    --void: 13 20 17;
+    --carbon: 20 29 25;
+    --graphite: 28 39 33;
+    --iron: 42 57 49;
+    --steel: 57 75 65;
+    --smoke: 140 165 150;
+    --fog: 176 200 186;
+    --bone: 214 231 221;
+    --paper: 233 243 238;
+    --terminal: 17 26 22;
+    --dim: 112 139 123;
+  }
+
+  /* VAPOR */
+  html[data-theme="vapor"] {
+    --azure: 255 70 148;
+    --azure-bright: 255 255 255;
+    --azure-deep: 212 24 110;
+    --cobalt: 90 72 140;
+    --cobalt-ink: 45 36 76;
+    --void: 14 16 33;
+    --carbon: 24 28 52;
+    --graphite: 32 38 72;
+    --iron: 54 61 108;
+    --steel: 84 90 140;
+    --smoke: 144 150 190;
+    --fog: 176 182 210;
+    --bone: 220 224 240;
+    --paper: 240 243 255;
+    --terminal: 14 16 33;
+    --dim: 144 150 190;
+    --white: 255 255 255;
+    --live: 56 230 255;
+    --live-hot: 50 168 188;
+    --ok: 56 230 255;
+    --warn: 255 232 96;
+    --dot-red: 255 70 148;
+    --dot-amber: 56 230 255;
+    --dot-green: 96 255 142;
+  }
+
+  :root {
+    --white: 255 255 255;
+    --live: 255 59 59;
+    --live-hot: 224 27 27;
+    --ok: 62 207 142;
+    --warn: 255 176 32;
+    --dot-red: 255 95 87;
+    --dot-amber: 254 188 46;
+    --dot-green: 40 200 64;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: rgb(var(--void));
+    color: rgb(var(--paper));
+    font-family: "Inter", system-ui, sans-serif;
+  }
+}
+
+@tailwind utilities;
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+::selection {
+  background: rgb(var(--azure-deep));
+  color: rgb(var(--white));
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgb(var(--azure));
+  outline-offset: 2px;
+}
+
+.entry p {
+  margin-block: 1rem;
+}
+.entry > *:first-child {
+  margin-top: 0;
+}
+.entry > *:last-child {
+  margin-bottom: 0;
+}
+.entry h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: var(--text-h2);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  color: rgb(var(--paper));
+}
+.entry h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: rgb(var(--paper));
+}
+.entry ul,
+.entry ol {
+  margin-block: 1rem;
+}
+.entry li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-block: 0.35rem;
+}
+.entry blockquote {
+  margin-block: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgb(var(--azure));
+  color: rgb(var(--fog));
+}
+
+.entry li:not(.entry-oli)::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 6px;
+  height: 1px;
+  background: rgb(var(--azure));
+}
+.entry-ol {
+  counter-reset: step;
+}
+.entry-oli {
+  counter-increment: step;
+}
+.entry-oli::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: "Inconsolata", monospace;
+  font-size: 12px;
+  color: rgb(var(--azure));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.text-smoke\/70.text-label {
+  color: rgb(var(--smoke));
+}
+.opacity-50.mr-1.leading-none {
+  opacity: 1;
+  color: rgb(var(--smoke));
+}
+a.absolute.inline-flex.rounded-tag {
+  min-height: 24px;
+}
+.gap-x-3.gap-y-1 a {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+.entry a,
+p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html[data-theme="vapor"] .rounded-card {
+  border-radius: 12px !important;
+}
+html[data-theme="vapor"] .bg-carbon {
+  box-shadow: 0 0 0 1px rgb(var(--iron) / 0.6), 0 0 20px rgb(var(--azure) / 0.08) !important;
+}
+html[data-theme="vapor"] .group:hover .bg-carbon {
+  box-shadow: 0 0 0 1px rgb(var(--steel) / 0.8), 0 0 30px rgb(var(--azure) / 0.15) !important;
+}
+

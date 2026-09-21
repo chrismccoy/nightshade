@@ -1,0 +1,14 @@
+{
+  "name": "nightshade",
+  "version": "1.0.0",
+  "description": "Build for the Nightshade WordPress theme",
+  "private": true,
+  "scripts": {
+    "build": "npx tailwindcss -i ./src/tailwind.css -o ./assets/css/theme.css --minify",
+    "watch": "npx tailwindcss -i ./src/tailwind.css -o ./assets/css/theme.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19",
+    "@tailwindcss/typography": "^0.5.10"
+  }
+}
